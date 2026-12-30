@@ -15,7 +15,7 @@ public abstract class CsvMiddlewareBase
         }
 
         // ensure _routePattern starts with /
-        _routePattern = routePattern.StartsWith("/") ? routePattern : $"/{routePattern}";
+        _routePattern = routePattern.StartsWith("/", StringComparison.Ordinal) ? routePattern : $"/{routePattern}";
             
         _next = next ?? throw new ArgumentNullException(nameof(next));
     }

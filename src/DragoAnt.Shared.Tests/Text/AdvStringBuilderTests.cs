@@ -1,10 +1,32 @@
-﻿using System.Text;
+﻿using System.Globalization;
+using System.Text;
 using DragoAnt.Shared.Text;
 
 namespace DragoAnt.Shared.Tests.Text;
 
 public class AdvStringBuilderTests
 {
+    [Fact]
+    public void AppendFormatUsesInvariantCulture()
+    {
+        var originalCulture = CultureInfo.CurrentCulture;
+        try
+        {
+            CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("de-DE");
+
+#pragma warning disable CA1305
+            new AdvStringBuilder().AppendFormat("{0}", 1.5).ToString().Should().Be("1.5");
+            new AdvStringBuilder().AppendFormat("{0} {1}", 1.5, 2.5).ToString().Should().Be("1.5 2.5");
+            new AdvStringBuilder().AppendFormat("{0} {1} {2}", 1.5, 2.5, 3.5).ToString().Should().Be("1.5 2.5 3.5");
+            new AdvStringBuilder().AppendFormat("{0} {1}", new object?[] { 1.5, 2.5 }).ToString().Should().Be("1.5 2.5");
+#pragma warning restore CA1305
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = originalCulture;
+        }
+    }
+
     [Theory]
     [InlineData("  ")]
     [InlineData("\t")]
