@@ -8,4 +8,10 @@ Shared common NuGet packages: `DragoAnt.Shared`, `DragoAnt.Shared.Csv`, `DragoAn
 dotnet add package DragoAnt.Shared
 ```
 
+## Requirements
+
+| What | Needed |
+| --- | --- |
+| .NET | 7 or later; also `netstandard2.0`, so .NET Framework 4.6.2 or later |
+
 Part of [DragoAnt](https://github.com/DragoAnt) open-source .NET libraries.
