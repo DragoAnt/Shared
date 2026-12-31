@@ -169,7 +169,7 @@ public sealed class FlowchartGraphItem : ElementIdBase
 
     private void AppendChildren(AdvStringBuilder builder, MermaidPrintConfig config)
     {
-        foreach (var child in _children.OrderBy(c => c.Id))
+        foreach (var child in _children.OrderBy(c => c.Id, StringComparer.InvariantCulture))
         {
             if (child.Print(builder, config))
             {

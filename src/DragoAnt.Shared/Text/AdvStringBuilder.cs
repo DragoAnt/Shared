@@ -113,42 +113,42 @@ public sealed class AdvStringBuilder
     public AdvStringBuilder Append(decimal value)
     {
         AppendIdent();
-        _stringBuilder.Append(value);
+        _stringBuilder.Append(value.ToString(CultureInfo.InvariantCulture));
         return this;
     }
 
     public AdvStringBuilder Append(double value)
     {
         AppendIdent();
-        _stringBuilder.Append(value);
+        _stringBuilder.Append(value.ToString(CultureInfo.InvariantCulture));
         return this;
     }
 
     public AdvStringBuilder Append(short value)
     {
         AppendIdent();
-        _stringBuilder.Append(value);
+        _stringBuilder.Append(value.ToString(CultureInfo.InvariantCulture));
         return this;
     }
 
     public AdvStringBuilder Append(int value)
     {
         AppendIdent();
-        _stringBuilder.Append(value);
+        _stringBuilder.Append(value.ToString(CultureInfo.InvariantCulture));
         return this;
     }
 
     public AdvStringBuilder Append(long value)
     {
         AppendIdent();
-        _stringBuilder.Append(value);
+        _stringBuilder.Append(value.ToString(CultureInfo.InvariantCulture));
         return this;
     }
 
     public AdvStringBuilder Append(object? value)
     {
         AppendIdent();
-        _stringBuilder.Append(value);
+        _stringBuilder.Append(Convert.ToString(value, CultureInfo.InvariantCulture));
         return this;
     }
         
@@ -193,7 +193,7 @@ public sealed class AdvStringBuilder
     public AdvStringBuilder AppendJoin(char separator, params object?[] values)
     {
         AppendIdent();
-        _stringBuilder.AppendJoin(separator, values);
+        _stringBuilder.AppendJoin(separator, values.Select(v => Convert.ToString(v, CultureInfo.InvariantCulture)));
         return this;
     }
 
@@ -207,7 +207,7 @@ public sealed class AdvStringBuilder
     public AdvStringBuilder AppendJoin(string? separator, params object?[] values)
     {
         AppendIdent();
-        _stringBuilder.AppendJoin(separator, values);
+        _stringBuilder.AppendJoin(separator, values.Select(v => Convert.ToString(v, CultureInfo.InvariantCulture)));
         return this;
     }
 
@@ -221,14 +221,14 @@ public sealed class AdvStringBuilder
     public AdvStringBuilder AppendJoin<T>(char separator, IEnumerable<T> values)
     {
         AppendIdent();
-        _stringBuilder.AppendJoin(separator, values);
+        _stringBuilder.AppendJoin(separator, values.Select(v => Convert.ToString(v, CultureInfo.InvariantCulture)));
         return this;
     }
 
     public AdvStringBuilder AppendJoin<T>(string? separator, IEnumerable<T> values)
     {
         AppendIdent();
-        _stringBuilder.AppendJoin(separator, values);
+        _stringBuilder.AppendJoin(separator, values.Select(v => Convert.ToString(v, CultureInfo.InvariantCulture)));
         return this;
     }
 #else
@@ -247,7 +247,7 @@ public sealed class AdvStringBuilder
         public AdvStringBuilder AppendJoin(string? separator, params object?[] values)
         {
             AppendIdent();
-            _stringBuilder.Append(string.Join( separator, values));
+            _stringBuilder.Append(string.Join( separator, values.Select(v => Convert.ToString(v, CultureInfo.InvariantCulture))));
             return this;
         }
 
@@ -281,14 +281,14 @@ public sealed class AdvStringBuilder
     public AdvStringBuilder Append(sbyte value)
     {
         AppendIdent();
-        _stringBuilder.Append(value);
+        _stringBuilder.Append(value.ToString(CultureInfo.InvariantCulture));
         return this;
     }
 
     public AdvStringBuilder Append(float value)
     {
         AppendIdent();
-        _stringBuilder.Append(value);
+        _stringBuilder.Append(value.ToString(CultureInfo.InvariantCulture));
         return this;
     }
 
@@ -460,49 +460,49 @@ public sealed class AdvStringBuilder
 
     public AdvStringBuilder Insert(int index, decimal value)
     {
-        _stringBuilder.Insert(index, value);
+        _stringBuilder.Insert(index, value.ToString(CultureInfo.InvariantCulture));
         return this;
     }
 
     public AdvStringBuilder Insert(int index, double value)
     {
-        _stringBuilder.Insert(index, value);
+        _stringBuilder.Insert(index, value.ToString(CultureInfo.InvariantCulture));
         return this;
     }
 
     public AdvStringBuilder Insert(int index, short value)
     {
-        _stringBuilder.Insert(index, value);
+        _stringBuilder.Insert(index, value.ToString(CultureInfo.InvariantCulture));
         return this;
     }
 
     public AdvStringBuilder Insert(int index, int value)
     {
-        _stringBuilder.Insert(index, value);
+        _stringBuilder.Insert(index, value.ToString(CultureInfo.InvariantCulture));
         return this;
     }
 
     public AdvStringBuilder Insert(int index, long value)
     {
-        _stringBuilder.Insert(index, value);
+        _stringBuilder.Insert(index, value.ToString(CultureInfo.InvariantCulture));
         return this;
     }
 
     public AdvStringBuilder Insert(int index, object? value)
     {
-        _stringBuilder.Insert(index, value);
+        _stringBuilder.Insert(index, Convert.ToString(value, CultureInfo.InvariantCulture));
         return this;
     }
 
     public AdvStringBuilder Insert(int index, sbyte value)
     {
-        _stringBuilder.Insert(index, value);
+        _stringBuilder.Insert(index, value.ToString(CultureInfo.InvariantCulture));
         return this;
     }
 
     public AdvStringBuilder Insert(int index, float value)
     {
-        _stringBuilder.Insert(index, value);
+        _stringBuilder.Insert(index, value.ToString(CultureInfo.InvariantCulture));
         return this;
     }
 
