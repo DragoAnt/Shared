@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System.Globalization;
+using System.Text;
 
 namespace DragoAnt.Shared.Text;
 
@@ -365,28 +366,28 @@ public sealed class AdvStringBuilder
     public AdvStringBuilder AppendFormat(string format, object? arg0)
     {
         AppendIdent();
-        _stringBuilder.AppendFormat(format, arg0);
+        _stringBuilder.AppendFormat(CultureInfo.InvariantCulture, format, arg0);
         return this;
     }
 
     public AdvStringBuilder AppendFormat(string format, object? arg0, object? arg1)
     {
         AppendIdent();
-        _stringBuilder.AppendFormat(format, arg0, arg1);
+        _stringBuilder.AppendFormat(CultureInfo.InvariantCulture, format, arg0, arg1);
         return this;
     }
 
     public AdvStringBuilder AppendFormat(string format, object? arg0, object? arg1, object? arg2)
     {
         AppendIdent();
-        _stringBuilder.AppendFormat(format, arg0, arg1, arg2);
+        _stringBuilder.AppendFormat(CultureInfo.InvariantCulture, format, arg0, arg1, arg2);
         return this;
     }
 
     public AdvStringBuilder AppendFormat(string format, params object?[] args)
     {
         AppendIdent();
-        _stringBuilder.AppendFormat(format, args);
+        _stringBuilder.AppendFormat(CultureInfo.InvariantCulture, format, args);
         return this;
     }
 
