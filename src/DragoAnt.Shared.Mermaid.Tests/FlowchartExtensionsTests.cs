@@ -1,4 +1,6 @@
-﻿namespace DragoAnt.Shared.Mermaid.Tests;
+﻿using System.Globalization;
+
+namespace DragoAnt.Shared.Mermaid.Tests;
 
 public class FlowchartExtensionsTests
 {
@@ -56,6 +58,40 @@ public class FlowchartExtensionsTests
 
         var outputEditor = graph.ToString(MermaidPrintConfig.Normal);
         var outputHtml = graph.ToString(MermaidPrintConfig.ForHtml);
+    }
+
+    [Theory]
+    [InlineData("de-DE")]
+    [InlineData("sv-SE")]
+    [InlineData("tr-TR")]
+    public void OrderDoesNotDependOnTheCurrentCulture(string culture)
+    {
+        var originalCulture = CultureInfo.CurrentCulture;
+        try
+        {
+            CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+            var expected = Print();
+
+            CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo(culture);
+            Print().Should().Be(expected);
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = originalCulture;
+        }
+
+        static string? Print()
+        {
+            var graph = new FlowchartGraph();
+            // sv-SE sorts Ä after Z, tr-TR sorts ı before i
+            foreach (var id in new[] { "Zebra", "Ärger", "Bern", "ız", "ia" })
+            {
+                graph.GetOrAdd(id);
+                graph.AddItemInteractionLink(id, "https://example.com");
+            }
+
+            return graph.ToString();
+        }
     }
 
     [Theory]

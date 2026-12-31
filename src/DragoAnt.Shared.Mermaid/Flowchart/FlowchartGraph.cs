@@ -311,7 +311,7 @@ public sealed class FlowchartGraph : ElementBase
             }
         }
 
-        foreach (var item in _items.Values.OrderBy(i=>i.Id))
+        foreach (var item in _items.Values.OrderBy(i=>i.Id, StringComparer.InvariantCulture))
         {
             if (item.Interaction is {} interaction)
             {
